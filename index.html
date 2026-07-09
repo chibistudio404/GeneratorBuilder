@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEAC / CAI Aligned Dual-Engine Framework Workspace</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff5f8; color: #333; padding: 20px; line-height: 1.5; margin: 0; }
+        .container { max-width: 1200px; margin: 20px auto; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 4px 20px rgba(236, 64, 122, 0.08); position: relative; }
+        
+        /* New School Branding Header */
+        .school-header { display: flex; align-items: center; gap: 20px; background: #fce4ec; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #f8bbd0; }
+        .school-logo { width: 70px; height: 70px; object-fit: contain; background: white; border-radius: 50%; padding: 5px; border: 1px solid #f8bbd0; }
+        .school-info { display: flex; flex-direction: column; }
+        .school-name { font-size: 1.5rem; font-weight: bold; color: #880e4f; margin: 0; }
+        .app-title { font-size: 1rem; color: #c2185b; margin: 3px 0 0 0; font-weight: 500; }
+
+        h2 { color: #c2185b; margin-top: 25px; font-size: 1.3rem; border-bottom: 1px solid #f8bbd0; padding-bottom: 5px; }
+        label { display: block; font-weight: bold; margin-top: 15px; margin-bottom: 5px; color: #492735; font-size: 14px; }
+        input[type="text"], textarea, select { width: 100%; padding: 11px; border: 1px solid #f48fb1; border-radius: 4px; box-sizing: border-box; font-size: 14px; background: #fffdfd; }
+        input[type="text"]:focus, textarea:focus, select:focus { border-color: #ec407a; outline: none; box-shadow: 0 0 0 2px rgba(236,64,122,0.1); }
+        textarea { height: 100px; resize: vertical; font-family: inherit; }
+        
+        .tabs { display: flex; border-bottom: 2px solid #f8bbd0; margin-bottom: 20px; background: #fce4ec; border-radius: 6px 6px 0 0; padding: 5px 5px 0 5px; }
+        .tab-btn { background: none; border: none; padding: 12px 20px; font-size: 14px; font-weight: bold; color: #ad1457; cursor: pointer; border-radius: 4px 4px 0 0; transition: all 0.2s; margin-right: 5px; }
+        .tab-btn.active { background: white; color: #d81b60; border: 1px solid #f8bbd0; border-bottom: 2px solid white; margin-bottom: -2px; }
+        .tab-content { display: none; padding: 20px; border: 1px solid #f8bbd0; border-top: none; background: white; border-radius: 0 0 4px 4px; }
+        .tab-content.active { display: block; }
+
+        .grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .action-block { margin-top: 25px; background: #fff5f8; padding: 20px; border-radius: 6px; border: 1px solid #f8bbd0; text-align: right; }
+        button.btn-execute { background: #ec407a; color: white; border: none; padding: 14px 28px; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: background 0.2s; box-shadow: 0 2px 5px rgba(236,64,122,0.2); }
+        button.btn-execute:hover { background: #d81b60; }
+        
+        #status { margin-top: 15px; font-weight: bold; color: #c2185b; min-height: 22px; font-size: 14px; }
+        .output-container { margin-top: 25px; }
+        pre { white-space: pre-wrap; word-wrap: break-word; font-family: "Courier New", Courier, monospace; background: #261c1f; color: #f8bbd0; padding: 20px; border-radius: 6px; border: 1px solid #880e4f; font-size: 14px; max-height: 600px; overflow-y: auto; }
+        .cross-map-panel { background: #fff8fa; padding: 15px; border-radius: 6px; border: 1px solid #f8bbd0; margin-top: 15px; }
+
+        /* Subtle Username Footer */
+        .app-footer { text-align: center; margin-top: 40px; padding-top: 15px; border-top: 1px solid #f8bbd0; font-size: 12px; color: #c2185b; letter-spacing: 1px; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- School Identity Header -->
+    <div class="school-header">
+        <img src="logo.png" alt="School Logo" class="school-logo" onerror="this.style.display='none'">
+        <div class="school-info">
+            <div class="school-name">Divine Mercy School of Bukidnon, Inc.</div>
+            <div class="app-title">PEAC, UbD & CAI Compliant Balanced-Item Workspace</div>
+        </div>
+    </div>
+    
+    <p style="margin-top:-10px; color:#ad1457; font-size:14px; padding-left: 5px;">Hybrid resource framework combining high-level academic concepts with parenthetical translations and action/written balanced tasks.</p>
+    
+    <label for="apiKey">Gemini API Key</label>
+    <input type="text" id="apiKey" style="max-width: 500px;" placeholder="Enter your private AIzaSy API key...">
+
+    <div class="tabs" style="margin-top:25px;">
+        <button class="tab-btn active" onclick="switchMainTab('gen1')">Generator 1: Syllabus & Unpacking Architect</button>
+        <button class="tab-btn" onclick="switchMainTab('gen2')">Generator 2: Segment Content Builder</button>
+    </div>
+
+    <!-- GENERATOR 1 WINDOW -->
+    <div id="gen1" class="tab-content active">
+        <h2>Generator 1: Categorization, Scaffolding & Matrix Unpacking</h2>
+        
+        <div class="grid-layout">
+            <div>
+                <label for="g1_subject">Subject / Learning Area</label>
+                <input type="text" id="g1_subject" placeholder="e.g., Science 7">
+            </div>
+            <div>
+                <label for="g1_topics">All Raw Topics Covered in the Module/Quarter</label>
+                <input type="text" id="g1_topics" placeholder="e.g., Particle model and changes of state">
+            </div>
+        </div>
+
+        <label for="g1_contentStd">Overarching Content Standard(s)</label>
+        <textarea id="g1_contentStd" placeholder="Paste structural content standards..."></textarea>
+
+        <label for="g1_perfStd">Overarching Performance Standard(s)</label>
+        <textarea id="g1_perfStd" placeholder="Paste performance standards..."></textarea>
+
+        <label for="g1_competencies">All Learning Competencies (LCs)</label>
+        <textarea id="g1_competencies" style="height:150px;" placeholder="Paste raw learning competencies list here..."></textarea>
+
+        <div class="action-block">
+            <button class="btn-execute" onclick="executeGenerator1()">Execute Curricular Mapping Pass</button>
+        </div>
+    </div>
+
+    <!-- GENERATOR 2 WINDOW -->
+    <div id="gen2" class="tab-content">
+        <div class="tabs" id="gen2SubTabs">
+            <button class="tab-btn active" onclick="switchSubTab('p1')">Part 1: Unit Scaffolding</button>
+            <button class="tab-btn" onclick="switchSubTab('p2')">Part 2: Acquisition Track</button>
+            <button class="tab-btn" onclick="switchSubTab('p3')">Part 3: Make Meaning Track</button>
+            <button class="tab-btn" onclick="switchSubTab('p4')">Part 4: Transfer Track</button>
+            <button class="tab-btn" onclick="switchSubTab('p5')">Part 5: Performance Task</button>
+        </div>
+
+        <!-- PART 1: OVERVIEW & SCAFFOLDING -->
+        <div id="p1" class="tab-content active">
+            <h2>Part 1: Core Unit Foundations & Scaffolding Blueprint</h2>
+            <div class="grid-layout">
+                <div>
+                    <label for="p1_subject">Subject / Learning Area</label>
+                    <input type="text" id="p1_subject" placeholder="e.g., Science 7">
+                </div>
+                <div>
+                    <label for="p1_topic">Topic / Content Scope</label>
+                    <input type="text" id="p1_topic" placeholder="e.g., Use of Models & The Particle Model of Matter">
+                </div>
+            </div>
+            <label for="p1_contentStd">Content Standard</label>
+            <textarea id="p1_contentStd" placeholder="Paste target content standard..."></textarea>
+            <label for="p1_unpackedLc">Unpacked Learning Competencies & Goals</label>
+            <textarea id="p1_unpackedLc" placeholder="Paste specific unpacked competencies with their targeted tags from Generator 1..."></textarea>
+            
+            <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(1)">Build Foundations</button></div>
+        </div>
+
+        <!-- PART 2: ACQUISITION -->
+        <div id="p2" class="tab-content">
+            <h2>Part 2: Acquisition Production Track</h2>
+            <label for="p2_lc">Input Learning Competency Text</label>
+            <textarea id="p2_lc" placeholder="Paste competency text..."></textarea>
+            
+            <div class="cross-map-panel">
+                <div class="grid-layout">
+                    <div>
+                        <label for="p2_input_goal">Current LC Learning Goal:</label>
+                        <select id="p2_input_goal">
+                            <option value="Acquisition">Acquisition (A)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="p2_target_goal">Target Strategy to Generate:</label>
+                        <select id="p2_target_goal">
+                            <option value="Acquisition">Pure Acquisition Strategy (Objective formats / 10 structural items)</option>
+                            <option value="Make Meaning">Cross-Map to Make Meaning Strategy (Balanced written/oral items)</option>
+                            <option value="Transfer">Cross-Map to Standalone Transfer Strategy (Independent application scenario)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(2)">Generate Part 2 Assets</button></div>
+        </div>
+
+        <!-- PART 3: MAKE MEANING -->
+        <div id="p3" class="tab-content">
+            <h2>Part 3: Make Meaning Production Track</h2>
+            <label for="p3_lc">Input Learning Competency Text</label>
+            <textarea id="p3_lc" placeholder="Paste competency text..."></textarea>
+            
+            <div class="cross-map-panel">
+                <div class="grid-layout">
+                    <div>
+                        <label for="p3_input_goal">Current LC Learning Goal:</label>
+                        <select id="p3_input_goal">
+                            <option value="Make Meaning">Make Meaning (M)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="p3_target_goal">Target Strategy to Generate:</label>
+                        <select id="p3_target_goal">
+                            <option value="Make Meaning">Pure Make Meaning Strategy (Balanced written/oral items)</option>
+                            <option value="Acquisition">Cross-Map to Acquisition Strategy (Objective formats / 10 structural items)</option>
+                            <option value="Transfer">Cross-Map to Standalone Transfer Strategy (Independent application scenario)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(3)">Generate Part 3 Assets</button></div>
+        </div>
+
+        <!-- PART 4: TRANSFER -->
+        <div id="p4" class="tab-content">
+            <h2>Part 4: Transfer Production Track</h2>
+            <label for="p4_lc">Input Learning Competency Text</label>
+            <textarea id="p4_lc" placeholder="Paste competency text..."></textarea>
+            
+            <div class="cross-map-panel">
+                <div class="grid-layout">
+                    <div>
+                        <label for="p4_input_goal">Current LC Learning Goal:</label>
+                        <select id="p4_input_goal">
+                            <option value="Transfer">Transfer (T)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="p4_target_goal">Target Strategy to Generate:</label>
+                        <select id="p4_target_goal">
+                            <option value="Transfer">Pure Standalone Transfer Strategy (Independent application scenario)</option>
+                            <option value="Make Meaning">Cross-Map to Make Meaning Strategy (Balanced written/oral items)</option>
+                            <option value="Acquisition">Cross-Map to Foundational Acquisition Strategy (Objective formats / 10 structural items)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(4)">Generate Transfer Materials</button></div>
+        </div>
+
+        <!-- PART 5: PERFORMANCE TASK -->
+        <div id="p5" class="tab-content">
+            <h2>Part 5: Comprehensive Performance Task GRR Track</h2>
+            <label for="p5_pt">Performance Task Layout Parameters (Copy the GRASPS block produced in Part 1)</label>
+            <textarea id="p5_pt" style="height:120px;" placeholder="Paste generated GRASPS framework parameters..."></textarea>
+            <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(5)">Build Performance Task Scaffolding</button></div>
+        </div>
+    </div>
+
+    <!-- RENDERING DISPLAY AREA -->
+    <div id="status"></div>
+    <div class="output-container">
+        <h2>System Workspace Display Window</h2>
+        <pre id="outputCode">System standing by. Select a structural workspace tab, populate parameters, and execute generation script...</pre>
+    </div>
+
+    <!-- Bottom Footer Elements with Username -->
+    <div class="app-footer">
+        DEVELOPED BY CHIBISTUDIO404 • SYSTEM VERSION 2.1
+    </div>
+</div>
+
+<script>
+function switchMainTab(tabId) {
+    document.querySelectorAll('#gen1, #gen2').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tabs first-child .tab-btn, .tabs:first-of-type .tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+
+function switchSubTab(tabId) {
+    document.querySelectorAll('#p1, #p2, #p3, #p4, #p5').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#gen2SubTabs .tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+
+async function callGemini(systemPrompt, userPrompt) {
+    const apiKey = document.getElementById('apiKey').value.trim();
+    if (!apiKey) { alert('An active configuration tracker API Key is required.'); throw new Error("API Key Missing"); }
+    
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt + "\n\n" + userPrompt }] }] })
+    });
+    const data = await response.json();
+    if (data.candidates && data.candidates[0].content.parts[0].text) {
+        return data.candidates[0].content.parts[0].text;
+    } else {
+        throw new Error(JSON.stringify(data));
+    }
+}
+
+const strictLanguageRules = `
+STRICT SYSTEM RULES & HYBRID ENVIRONMENT CONFIGURATION:
+- ENVIRONMENT PROFILE: Target students live in a rural, low-income area in the Philippines with high financial poverty and low reading comprehension baselines. Most students do not own phones, and internet is highly unreliable.
+- TEACHER INFRASTRUCTURE: The teacher has a phone, internet access, and printing/copying facilities (though not unlimited). The teacher can print assessment sheets, tracking rubrics, or templates to distribute.
+- ZERO-COST MATERIAL MANDATE: Students must never be required to buy expensive store-bought supplies. Performance items, models, or objects must rely entirely on 100% free, found, natural, or discarded items from their immediate surroundings (e.g., plant leaves, soil, rocks, coconut shells, bamboo, twigs, clean waste paper, discarded plastic containers, or old cardboard boxes).
+- IN-CLASSROOM LAB STRUCTURE: All hands-on tasks, construction steps, and project generation must be designed so they can be fully executed and assembled INSIDE the classroom workspace during a single standard class period, rather than as unsupervised home homework.
+- SHOW & TELL / WRITING DUAL MANDATE: To ensure students know how to write *and* gain public speaking confidence, outputs for Make Meaning and Transfer tracking must combine physical/oral interaction and basic writing. Pure essay writing is banned, but targeted written organizing/recording is required alongside oral sharing.
+- TRANSLATED SIMPLE LANGUAGE DIRECTION: Do not eliminate elite academic jargon or high-level words in instructions or materials. Instead, you must ALWAYS write a simple, concrete explanation inside a parenthesis right next to the high-level word so students learn the word while instantly understanding its meaning.
+  * Example layout format: "prototype (a small working tool or model)"
+  * Example layout format: "design functionality (making sure it works and does not break or fall over)"
+  * Example layout format: "empirical utility (proving it works by demonstrating it directly to your classmate)"
+- MULTI-DIRECTIONAL AMT CROSS-MAPPING RULES (INTEGRITY COMPLIANCE):
+  1. When performing a cross-map from a solitary goal type (e.g., generating an Acquisition asset using a Make Meaning or Transfer competency text), do NOT alter or rewrite the institutional competency statement.
+  2. The AI must infer the necessary component information logically from the provided text. To scale down (e.g., T or M to Acquisition), isolate the raw foundational facts, definitions, or operational mechanics implicit inside that topic. To scale up (e.g., A or M to Transfer), design an un-scaffolded real-world problem scenario where applying that specific knowledge becomes crucial.
+  3. Under no circumstances should you generate new standalone learning competencies. You are only allowed to construct the instructional strategies and evaluation assets matching the targeted operational mode to ensure complete compliance with the required AMT framework structure.
+- LANGUAGE POLICY: If raw inputs are in English, deliver all outputs in English without using Tagalog words. If raw inputs are in Filipino, deliver all outputs in Filipino.
+- STYLING MANDATE: Never output asterisks (*) for formatting, bullet points, or section headings. Use regular spacing, lettered lists (A, B, C), numbered lists (1, 2, 3), and clear indentation white spaces to separate items.
+`;
+
+const strategyPoolsPromptBlock = `
+STRATEGY & EVALUATION OPTION SELECTION POOLS WITH STRICT DUAL-SPLIT ITEM-COUNT MANDATES:
+
+1. ARCHETYPE RULES BASED ON STRATEGY EXECUTION MODE:
+   - ACQUISITION TYPE: Uses objective formats (Multiple Choice, Matching, Identification, Short Fill-in, Labeling, Sorting). Requires EXACTLY ten (10) complete items for Activity 2 and Assessment. Questions can be structured into print-ready quiz layouts for the teacher.
+   - MAKE MEANING TYPE: Focuses on tracking understanding through a balanced combination of written and spoken tasks. Requires EXACTLY six (6) total items divided cleanly into two halves: Part A must have exactly 3 items focusing on simple written synthesis or diagramming, and Part B must have exactly 3 items focusing on guided oral defense or group articulation checks.
+   - TRANSFER TYPE (DUAL-SPLIT 6-ITEM STRUCTURAL FRAMEWORK): Represents independent application. It must NOT be a quiz or test question list. It must present a single unified, un-scaffolded, real-world practical issue scenario relevant to local rural life. The execution block must be structured into exactly two distinct structural parts containing exactly three (3) items each:
+     * PART A: ACTION DELIVERABLES (Exactly 3 physical, hands-on tasks or spoken "Show & Tell" interactions done with their hands or mouth to build verbal confidence).
+     * PART B: WRITTEN DELIVERABLES (Exactly 3 basic, simple writing items like filling a structural tracker table, listing resources used, or writing short conclusions to reinforce literacy skills).
+
+2. ACQUISITION STRATEGIES:
+   Activities & Assessments MUST only select from: Frayer Model, Venn Diagram, Two-Column Comparison Table, Vocabulary Exercise, Pictionary, Labeling Exercise, Sequencing Flowchart, Sorting and Classifying Activity, Hands-on Modeling (utilizing natural found elements), Demonstration, Gallery Walk, Role Play / Act-Out.
+
+3. MAKE MEANING STRATEGIES:
+   Assessments MUST only select from: Short Paragraph Response, Concept Mapping, Guided Spoken Debate, Claim-Evidence-Reasoning (Oral CER), Non-Routine Problem Solving, Guided Structural Response sheets.
+   Activities MUST only select from: Close Reading, Claim-Evidence-Reasoning (CER), 5E Inquiry-Based Learning, Issue Investigation, Experimentation (using surrounding/household elements), Situation Analysis, Text Analysis, Picture Analysis, Problem Analysis, Debate, Jigsaw Activity, Predict-Observe-Explain, Data Retrieval Chart Analysis, Writing Generalizations, Writing Conclusions, Journal Writing, Case Analysis.
+
+4. TRANSFER STRATEGIES:
+   Activities & Assessments MUST only select from: Product Development (using recycled/found materials), Design Challenge (using natural elements), Live Classroom Demonstration Performance, Practical Action Plan Assembly, Innovation Construction.
+`;
+
+async function executeGenerator1() {
+    const status = document.getElementById('status');
+    const output = document.getElementById('outputCode');
+    status.innerText = "Generator 1 Active: Processing MATATAG Curriculum Unpacking Matrix...";
+    output.innerText = "Analyzing curriculum constraints and mapping structural dependencies for rural delivery...";
+
+    const sys = `Act as an expert curriculum developer with deep knowledge of the DepEd MATATAG Curriculum, Understanding by Design (UbD), and curriculum mapping principles tailored specifically for disadvantaged schools. ${strictLanguageRules}`;
+    const user = `
+Analyze the parameters provided below. Your task is to organize these parameters systematically into consecutive Learning Plans and unpack the competencies.
+
+UNPACKING RULES:
+1. Determine whether each competency needs to be unpacked by adding parenthetical insertions (scope, types, examples, categories, or quantity) to make it highly measurable. If no insertion is needed, write it as is. Remember to apply the parenthetical translation rule if high-level academic words are introduced!
+2. If it should be unpacked by adding an additional supporting competency, retain the original competency first, then add the supporting competency using a different but related measurable verb that directly contributes to mastery of the original.
+3. Assign each resulting competency a learning goal category: Acquisition, Make Meaning, or Transfer. Ensure targets are practical and realistic for lower comprehension limits.
+
+FORMATTING RULE: Do not use any asterisks (*) anywhere in your response. Use spaces, indentation, and clean newlines instead.
+
+Organize your output using this exact text block pattern:
+
+Categorization of Content Standards
+[List content standards grouped by major content area]
+
+Learning Plans and Unpacking Matrix
+
+Learning Plan 1: [Insert Logical Unit Title]
+  Content / Topic Scope: [Insert topic subset]
+  Content Standard: [Insert exact standard]
+  Unpacked Learning Competency and Goals:
+    LC 1: [Competency text with parenthetical translations if required] -- Learning Goal: [Goal Type]
+    LC 1-B: [Supporting competency if needed] -- Learning Goal: [Goal Type]
+
+INPUT PARAMETERS:
+Subject: ${document.getElementById('g1_subject').value}
+All Topics: ${document.getElementById('g1_topics').value}
+Content Standards: ${document.getElementById('g1_contentStd').value}
+Performance Standards: ${document.getElementById('g1_perfStd').value}
+Learning Competencies: ${document.getElementById('g1_competencies').value}
+`;
+
+    try {
+        const result = await callGemini(sys, user);
+        output.innerText = result;
+        status.innerText = "Generator 1 Pass Completed Successfully.";
+    } catch(e) {
+        output.innerText = "System Failure Alert: " + e.message;
+        status.innerText = "Error encountered.";
+    }
+}
+
+async function executeGen2Part(partNum) {
+    const status = document.getElementById('status');
+    const output = document.getElementById('outputCode');
+    status.innerText = `Generator 2 Part ${partNum} Active...`;
+    output.innerText = "Processing structured parameters under hybrid teacher-print / student-sustainable constraints...";
+
+    const baseSys = `Act as an expert curriculum builder specializing in CAI, PEAC structural standards, and rural classroom instruction adaptation. ${strictLanguageRules}\n${strategyPoolsPromptBlock}`;
+    let userPrompt = "";
+
+    if (partNum === 1) {
+        userPrompt = `Build Part 1 (Unit Scaffolding Blueprint) using the provided inputs:
+Subject: ${document.getElementById('p1_subject').value}
+Topic: ${document.getElementById('p1_topic').value}
+Content Standard: ${document.getElementById('p1_contentStd').value}
+Competencies & Assigned Goals: ${document.getElementById('p1_unpackedLc').value}
+
+Generate the following components completely without placeholders, localized to a rural Philippine setting where teachers can print, but students execute using sustainable/found items inside the classroom setup:
+1. Unit Introduction and Overview (2-3 sentences targeting low-comprehension baselines, apply parenthetical translation to complex words).
+2. Transfer Goal matching this exact template: "The learner, on their own and in the long run, will be able to [verb from Perf Standard] [product/output using free/found materials] for the purpose of [real-world local community purpose]."
+3. Integrative/Interdisciplinary Performance Task using the full GRASPS framework. Must leverage student application of sustainable found materials to create an output built fully inside the classroom workspace.
+4. Map of Conceptual Change Activity: State the Activity Title, Type, and Language-aligned Explanation with parenthetical definitions.
+5. Hook Scenario Narrative: Tailored strictly to everyday low-income rural life in the province.
+6. Essential Question (EQ): Phrased simply for low-comprehension students.
+7. Enduring Understanding (EU): Clear, concrete statement of value.
+
+Format your response exactly matching this block structure without any asterisks:
+Unit Introduction and Overview:
+Transfer Goal:
+Performance Task (GRASPS Framework):
+Map of Conceptual Change Activity:
+Explanation:
+Hook Scenario Narrative:
+Essential Question (EQ):
+Enduring Understanding (EU):`;
+    } 
+    else if (partNum === 2 || partNum === 3 || partNum === 4) {
+        let lcText = "";
+        let strategyMode = "";
+        
+        if (partNum === 2) {
+            lcText = document.getElementById('p2_lc').value;
+            strategyMode = document.getElementById('p2_target_goal').value;
+        } else if (partNum === 3) {
+            lcText = document.getElementById('p3_lc').value;
+            strategyMode = document.getElementById('p3_target_goal').value;
+        } else {
+            lcText = document.getElementById('p4_lc').value;
+            strategyMode = document.getElementById('p4_target_goal').value;
+        }
+
+        userPrompt = `Generate the complete content block for a targeted learning competency adjusted for a low-resource rural class.
+Input Competency Statement: ${lcText}
+Forced Strategy Execution Mode: ${strategyMode}
+
+CRITICAL STRUCTURAL INSTRUCTIONS BASED ON FORCED STRATEGY MODE & ENVIRONMENT:
+- Ensure all complex terminology uses the parenthetical translation rule, like "empirical verification (proving it works through tracking)".
+- Determine if the strategy mode selection maps to ACQUISITION, MAKE MEANING, or TRANSFER.
+- If ACQUISITION: Write EXACTLY 10 structural objective test/exercise items for Activity 2 and Assessment.
+- If MAKE MEANING: Write EXACTLY 6 items divided into Part A (3 short written response items) and Part B (3 oral presentation items or verbal reasoning checkpoints).
+- If TRANSFER: Activity 2 and Assessment must each consist of ONE (1) detailed real-world application scenario relevant to a local rural/school community that can be completed entirely inside the classroom workspace. Follow this immediately with exactly two distinct parts containing 3 items each:
+  * Part 1: Action Deliverables (3 distinct hands-on or Show & Tell spoken actions).
+  * Part 2: Written Deliverables (3 specific, simple written checkpoints like data matrices or tracking sentences).
+
+Generate the following components completely without using any placeholders or asterisks:
+1. Learning Targets ("I can" statements in simple words paired with high-level concept parentheticals).
+2. Success Criteria.
+3. Look-fors Matrix: Columns for "Does Not Meet Expectations", "Meets Expectations", and "Exceeds Expectations".
+4. Activity 1 (Guided Practice for GRR Scaffolding): Detailed in-classroom step-by-step procedure along with a word-for-word teacher "Think-Aloud Script" using clear, plain directions paired with translated terminology. Provide an Answer Key or Expected Model Response.
+5. Activity 2 (Parallel Application): Explicit Title, Type selected from the strategy pool, Instructions, Materials (emphasizing found/recycled resources), and the asset (10 items if Acquisition, 6 dual-split items if Make Meaning, or 1 Scenario with the 3 action/3 written deliverables split if Transfer).
+6. Assessment: Explicit Title, Type selected from the permitted pool, Instructions, Materials, and the validation tracking asset (10 items if Acquisition, 6 dual-split items if Make Meaning, or 1 independent Scenario with the 3 action/3 written deliverables split if Transfer).
+7. Simple Analytical Rubric: point-based criteria table ready for teacher printing, balanced between verbal confidence and written tracking.
+8. Resources needed by teachers.
+9. Institutional Core Value developed.
+
+Format your response exactly using this structure with zero asterisks:
+Target Strategy Mode Applied:
+Learning Targets:
+Success Criteria:
+Look-fors Matrix:
+Activity 1 (Guided Practice and Teacher Think-Aloud):
+Think-Aloud Script:
+Activity 1 Answer Key:
+Activity 2 (Parallel Application Asset):
+Activity 2 Answer Key / Expected Deliverable Standard:
+Assessment (Validation Tool Asset):
+Assessment Answer Key / Evaluation Framework:
+Simple Analytical Rubric:
+Teacher Resources Needed:
+Institutional Core Value Developed:`;
+    } 
+    else if (partNum === 5) {
+        userPrompt = `Build Part 5: Performance Task Implementation Framework adjusted for hybrid rural delivery.
+Input Parameters (GRASPS & Core Task): ${document.getElementById('p5_pt').value}
+
+Map this specific performance task out across all four distinct phases of the Gradual Release of Responsibility (GRR) model. Ensure all tasks emphasize hands-on classroom building steps combined with balanced written recording and verbal "Show & Tell" elements. Remember to apply the parenthetical translation rule to high-level language.
+
+Generate the following components completely without placeholders or asterisks:
+1. Phase 1: I Do It (Focused Instruction): Exact teacher modeling blueprints and assembly guide instructions.
+2. Phase 2: We Do It (Guided Instruction Matrix): Printable tracking or sketching matrices that students fill out in class.
+3. Phase 3: You Do It Together (Collaborative Learning): Small-group workspace tasks utilizing found items to build completely inside the classroom workspace.
+4. Phase 4: You Do It Alone (Independent Production Guidelines): Direct guidelines breaking down the final 3 hands-on/verbal deliverables and 3 written checkpoints.
+5. Rubrics: A rigorous Analytical Rubric with clear, simple, observable descriptors across 3 levels evaluating both physical/verbal performance and written documentation.
+6. Partner/Integrated Subjects: Detailed interdisciplinary coordination parameters.
+
+Format your response exactly matching this layout with zero asterisks:
+Phase 1: I Do It (Focused Instruction Blueprint):
+Phase 2: We Do It (Guided Instruction Matrix):
+Phase 3: You Do It Together (Collaborative Execution Guide):
+Phase 4: You Do It Alone (Independent Production Guidelines):
+Performance Task Analytical Rubric:
+Interdisciplinary Integration Log:`;
+    }
+
+    try {
+        const result = await callGemini(baseSys, userPrompt);
+        output.innerText = result;
+        status.innerText = `Part ${partNum} Content Block Generation Complete.`;
+    } catch(e) {
+        output.innerText = "System Failure Alert: " + e.message;
+        status.innerText = "Error encountered.";
+    }
+}
+</script>
+</body>
+</html>

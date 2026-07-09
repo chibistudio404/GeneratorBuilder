@@ -8,7 +8,7 @@
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff5f8; color: #333; padding: 20px; line-height: 1.5; margin: 0; }
         .container { max-width: 1200px; margin: 20px auto; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 4px 20px rgba(236, 64, 122, 0.08); position: relative; }
         
-        /* New School Branding Header */
+        /* School Branding Header */
         .school-header { display: flex; align-items: center; gap: 20px; background: #fce4ec; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #f8bbd0; }
         .school-logo { width: 70px; height: 70px; object-fit: contain; background: white; border-radius: 50%; padding: 5px; border: 1px solid #f8bbd0; }
         .school-info { display: flex; flex-direction: column; }
@@ -37,7 +37,6 @@
         pre { white-space: pre-wrap; word-wrap: break-word; font-family: "Courier New", Courier, monospace; background: #261c1f; color: #f8bbd0; padding: 20px; border-radius: 6px; border: 1px solid #880e4f; font-size: 14px; max-height: 600px; overflow-y: auto; }
         .cross-map-panel { background: #fff8fa; padding: 15px; border-radius: 6px; border: 1px solid #f8bbd0; margin-top: 15px; }
 
-        /* Subtle Username Footer */
         .app-footer { text-align: center; margin-top: 40px; padding-top: 15px; border-top: 1px solid #f8bbd0; font-size: 12px; color: #c2185b; letter-spacing: 1px; font-weight: 500; }
     </style>
 </head>
@@ -57,6 +56,9 @@
     
     <label for="apiKey">Gemini API Key</label>
     <input type="text" id="apiKey" style="max-width: 500px;" placeholder="Enter your private AIzaSy API key...">
+    <p style="font-size: 11px; color: #ad1457; margin-top: 4px; padding-left: 5px;">
+        🔒 Your key is processed entirely inside your local browser window. It is never saved, logged, or shared.
+    </p>
 
     <div class="tabs" style="margin-top:25px;">
         <button class="tab-btn active" onclick="switchMainTab('gen1')">Generator 1: Syllabus & Unpacking Architect</button>
@@ -69,12 +71,12 @@
         
         <div class="grid-layout">
             <div>
-                <label for="g1_subject">Subject / Learning Area</label>
+                <label for="g1_subject">Subject & Grade Level</label>
                 <input type="text" id="g1_subject" placeholder="e.g., Science 7">
             </div>
             <div>
                 <label for="g1_topics">All Raw Topics Covered in the Module/Quarter</label>
-                <input type="text" id="g1_topics" placeholder="e.g., Particle model and changes of state">
+                <input type="text" id="g1_topics" placeholder="e.g., Rutherford atomic model vs Thomson plum pudding">
             </div>
         </div>
 
@@ -95,19 +97,39 @@
     <!-- GENERATOR 2 WINDOW -->
     <div id="gen2" class="tab-content">
         <div class="tabs" id="gen2SubTabs">
-            <button class="tab-btn active" onclick="switchSubTab('p1')">Part 1: Unit Scaffolding</button>
+            <button class="tab-btn active" onclick="switchSubTab('p0')">Part 0: Content Discussion Guide</button>
+            <button class="tab-btn" onclick="switchSubTab('p1')">Part 1: Unit Scaffolding</button>
             <button class="tab-btn" onclick="switchSubTab('p2')">Part 2: Acquisition Track</button>
             <button class="tab-btn" onclick="switchSubTab('p3')">Part 3: Make Meaning Track</button>
             <button class="tab-btn" onclick="switchSubTab('p4')">Part 4: Transfer Track</button>
             <button class="tab-btn" onclick="switchSubTab('p5')">Part 5: Performance Task</button>
         </div>
 
+        <!-- PART 0: TEXTBOOK SUBSTITUTE DISCUSSION GUIDE -->
+        <div id="p0" class="tab-content active">
+            <h2>Part 0: Core Content Discussion Guide (Textbook Substitute)</h2>
+            <div class="grid-layout">
+                <div>
+                    <label for="p0_subject">Subject & Grade Level</label>
+                    <input type="text" id="p0_subject" placeholder="e.g., Science 7">
+                </div>
+                <div>
+                    <label for="p0_topic">Specific Lesson Topic</label>
+                    <input type="text" id="p0_topic" placeholder="e.g., Rutherford's Nuclear Model of the Atom">
+                </div>
+            </div>
+            <label for="p0_lc">Target Learning Competency</label>
+            <textarea id="p0_lc" placeholder="Paste the exact learning competency statement..."></textarea>
+            
+            <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(0)">Generate Discussion Guide</button></div>
+        </div>
+
         <!-- PART 1: OVERVIEW & SCAFFOLDING -->
-        <div id="p1" class="tab-content active">
+        <div id="p1" class="tab-content">
             <h2>Part 1: Core Unit Foundations & Scaffolding Blueprint</h2>
             <div class="grid-layout">
                 <div>
-                    <label for="p1_subject">Subject / Learning Area</label>
+                    <label for="p1_subject">Subject & Grade Level</label>
                     <input type="text" id="p1_subject" placeholder="e.g., Science 7">
                 </div>
                 <div>
@@ -220,22 +242,22 @@
         <pre id="outputCode">System standing by. Select a structural workspace tab, populate parameters, and execute generation script...</pre>
     </div>
 
-    <!-- Bottom Footer Elements with Username -->
+    <!-- Bottom Footer Elements -->
     <div class="app-footer">
-        DEVELOPED BY CHIBISTUDIO404 • SYSTEM VERSION 2.1
+        DEVELOPED BY CHIBISTUDIO404 • SYSTEM VERSION 2.3
     </div>
 </div>
 
 <script>
 function switchMainTab(tabId) {
     document.querySelectorAll('#gen1, #gen2').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tabs first-child .tab-btn, .tabs:first-of-type .tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tabs:first-of-type .tab-btn').forEach(btn => btn.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
     event.currentTarget.classList.add('active');
 }
 
 function switchSubTab(tabId) {
-    document.querySelectorAll('#p1, #p2, #p3, #p4, #p5').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#p0, #p1, #p2, #p3, #p4, #p5').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('#gen2SubTabs .tab-btn').forEach(btn => btn.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
     event.currentTarget.classList.add('active');
@@ -269,10 +291,20 @@ STRICT SYSTEM RULES & HYBRID ENVIRONMENT CONFIGURATION:
   * Example layout format: "prototype (a small working tool or model)"
   * Example layout format: "design functionality (making sure it works and does not break or fall over)"
   * Example layout format: "empirical utility (proving it works by demonstrating it directly to your classmate)"
-- MULTI-DIRECTIONAL AMT CROSS-MAPPING RULES (INTEGRITY COMPLIANCE):
-  1. When performing a cross-map from a solitary goal type (e.g., generating an Acquisition asset using a Make Meaning or Transfer competency text), do NOT alter or rewrite the institutional competency statement.
-  2. The AI must infer the necessary component information logically from the provided text. To scale down (e.g., T or M to Acquisition), isolate the raw foundational facts, definitions, or operational mechanics implicit inside that topic. To scale up (e.g., A or M to Transfer), design an un-scaffolded real-world problem scenario where applying that specific knowledge becomes crucial.
-  3. Under no circumstances should you generate new standalone learning competencies. You are only allowed to construct the instructional strategies and evaluation assets matching the targeted operational mode to ensure complete compliance with the required AMT framework structure.
+
+CRITICAL ABSOLUTE ANTI-HALLUCINATION & ACADEMIC RIGOR GUARDRAILS (APPLIES UNIVERSALLY TO ALL ENGINE OUTPUTS, GENERATORS, ACTIVITIES, & ASSESSMENTS):
+1. ABSOLUTE BAN ON GENERALITY HALLUCINATIONS: You are strictly forbidden from substituting domain-specific academic context with generic household or playground placeholders (such as bowls of rice, marbles, pieces of fruit, sports balls, soup bowls, candy, or water cups) in any portion of the output. 
+2. UNCOMPROMISING INSTRUCTIONAL REALISM: Every text passage, sample scenario, multi-choice option, question, active instruction block, or assessment problem must be sourced with strict precision from the actual technical domain concepts expected at this grade level within the specific subject. If evaluating Rutherford's model, the target parameters, choices, and data points must focus solely on subatomic mechanics, alpha particles, zinc sulfide screens, gold foil sheets, atomic nuclei deflection pathways, and true electron orbits. You must never replace these actual conceptual variables with objects like grains of rice, marbles, or toys.
+3. CONTEXT INTEGRITY BOUNDARY: Keep the academic rigor intact across all tasks. While students are permitted to *use* free, found physical resources (like discarded boxes or twigs) as building materials for classroom structural mockups or performance tasks, the conceptual variables, texts, problems, and evaluation items themselves must remain completely subject-focused and technically authentic.
+
+SUBJECT-SPECIFIC EXECUTION MATRIX:
+- If SCIENCE: Use actual scientific terminology, specific phenomena, chemical formulas, biological processes, or physics equations relevant to the grade level.
+- If MATHEMATICS: Use rigorous mathematical notation, precise geometric terms, algebraic expressions, or word problems that represent realistic financial, engineering, or statistical data.
+- If ENGLISH / FILIPINO: Use actual text types (narrative, expository, argumentative), literary terms, grammatical structures, or realistic reading comprehension passages instead of single-sentence generic prompts.
+- If ARALING PANLIPUNAN / MAKABANSA: Use actual historical events, geographical terminology, governance systems, civic issues, and specific Philippine or global contexts.
+- If TLE / EPP / ENTREPRENEURSHIP: Use industry-standard professional terminology, actual tool names, realistic business computing scenarios, or genuine technical steps.
+- If GMRC / VALUES EDUCATION: Provide nuanced, age-appropriate moral dilemmas, societal case studies, or relationship dynamics rather than simple "good vs. bad" choices.
+
 - LANGUAGE POLICY: If raw inputs are in English, deliver all outputs in English without using Tagalog words. If raw inputs are in Filipino, deliver all outputs in Filipino.
 - STYLING MANDATE: Never output asterisks (*) for formatting, bullet points, or section headings. Use regular spacing, lettered lists (A, B, C), numbered lists (1, 2, 3), and clear indentation white spaces to separate items.
 `;
@@ -281,7 +313,7 @@ const strategyPoolsPromptBlock = `
 STRATEGY & EVALUATION OPTION SELECTION POOLS WITH STRICT DUAL-SPLIT ITEM-COUNT MANDATES:
 
 1. ARCHETYPE RULES BASED ON STRATEGY EXECUTION MODE:
-   - ACQUISITION TYPE: Uses objective formats (Multiple Choice, Matching, Identification, Short Fill-in, Labeling, Sorting). Requires EXACTLY ten (10) complete items for Activity 2 and Assessment. Questions can be structured into print-ready quiz layouts for the teacher.
+   - ACQUISITION TYPE: Uses objective formats (Multiple Choice, Matching, Identification, Short Fill-in, Labeling, Sorting). Requires EXACTLY ten (10) complete items for Activity 2 and Assessment. Questions can be structured into print-ready quiz layouts for the teacher. Double-check that every single item uses domain-specific context matching the depth of official DepEd Lesson Exemplars.
    - MAKE MEANING TYPE: Focuses on tracking understanding through a balanced combination of written and spoken tasks. Requires EXACTLY six (6) total items divided cleanly into two halves: Part A must have exactly 3 items focusing on simple written synthesis or diagramming, and Part B must have exactly 3 items focusing on guided oral defense or group articulation checks.
    - TRANSFER TYPE (DUAL-SPLIT 6-ITEM STRUCTURAL FRAMEWORK): Represents independent application. It must NOT be a quiz or test question list. It must present a single unified, un-scaffolded, real-world practical issue scenario relevant to local rural life. The execution block must be structured into exactly two distinct structural parts containing exactly three (3) items each:
      * PART A: ACTION DELIVERABLES (Exactly 3 physical, hands-on tasks or spoken "Show & Tell" interactions done with their hands or mouth to build verbal confidence).
@@ -356,7 +388,31 @@ async function executeGen2Part(partNum) {
     const baseSys = `Act as an expert curriculum builder specializing in CAI, PEAC structural standards, and rural classroom instruction adaptation. ${strictLanguageRules}\n${strategyPoolsPromptBlock}`;
     let userPrompt = "";
 
-    if (partNum === 1) {
+    if (partNum === 0) {
+        userPrompt = `Act as an authoritative Subject Matter Expert textbook surrogate to build Part 0: Core Content Discussion Guide. This acts as the complete reading/lecture material because teachers and students have absolutely zero textbooks available.
+
+INPUT PARAMETERS:
+Subject & Grade: ${document.getElementById('p0_subject').value}
+Specific Topic: ${document.getElementById('p0_topic').value}
+Learning Competency: ${document.getElementById('p0_lc').value}
+
+CRITICAL RULES FOR BULK CONTENT & SCOPE ISOLATION:
+1. COMPLETE BULK DELIVERY: Do not deliver this guide in small day-by-day chunks or fractured snippets. Provide the entire, exhaustive body of content required for this specific topic as a single comprehensive reference text block. The teacher will handle chunking this bulk material into daily lessons manually.
+2. ADJACENT SCOPE BOUNDARY: Focus heavily and deeply on the parameters of the specified "Specific Topic". You must explicitly prevent the content from bleeding into separate sub-topics or advanced mechanics belonging to the next upcoming Learning Competency. 
+3. PREVENT REPETITION BLEND: If a concept naturally borders a future lesson (e.g., introducing Rutherford's model while avoiding Bohr's planetary shells), acknowledge the boundary cleanly without breaking into detailed explanations of that next phase. Do not repeat definitions or allow future content to leak backward into this module.
+4. ACADEMIC DEPTH: You must output comprehensive, highly technical, and academically rigorous lesson content matching exact DepEd Lesson Exemplar standards. Do NOT skip to activities or question items. Write out the actual facts, timelines, domain theories, mechanics, definitions, and underlying structural knowledge.
+5. Apply the strict parenthetical translation rule for every complex academic or jargon term used so low-comprehension reading baselines can follow along.
+
+Format your response exactly matching this block layout with zero asterisks:
+Comprehensive Lesson Title:
+Official Learning Competency Standard Reference:
+Bulk Reference Material - Concept Lecture Block 1 (Complete Foundational Facts, Historical Timelines, & Background Context):
+Bulk Reference Material - Concept Lecture Block 2 (Complete Technical Mechanics, Mechanical Processes, & Primary Domain Theories):
+Comprehensive Academic Terminology & Parenthetical Vocabulary Ledger:
+Teacher-Led Class Discussion Roadmap (5 structured conceptual deep-dive questions with exhaustive answers provided for teacher reference):
+Printable Master Lesson Summary Note (A dense, comprehensive paragraph block for students to copy manually into their notebook logs):`;
+    }
+    else if (partNum === 1) {
         userPrompt = `Build Part 1 (Unit Scaffolding Blueprint) using the provided inputs:
 Subject: ${document.getElementById('p1_subject').value}
 Topic: ${document.getElementById('p1_topic').value}
@@ -385,10 +441,13 @@ Enduring Understanding (EU):`;
     else if (partNum === 2 || partNum === 3 || partNum === 4) {
         let lcText = "";
         let strategyMode = "";
+        let currentSubject = document.getElementById('p1_subject') ? document.getElementById('p1_subject').value : "";
+        let currentTopic = "";
         
         if (partNum === 2) {
             lcText = document.getElementById('p2_lc').value;
             strategyMode = document.getElementById('p2_target_goal').value;
+            currentTopic = document.getElementById('g1_topics') ? document.getElementById('g1_topics').value : "";
         } else if (partNum === 3) {
             lcText = document.getElementById('p3_lc').value;
             strategyMode = document.getElementById('p3_target_goal').value;
@@ -398,6 +457,8 @@ Enduring Understanding (EU):`;
         }
 
         userPrompt = `Generate the complete content block for a targeted learning competency adjusted for a low-resource rural class.
+Subject Context: ${currentSubject}
+Topic Scope: ${currentTopic}
 Input Competency Statement: ${lcText}
 Forced Strategy Execution Mode: ${strategyMode}
 
@@ -407,8 +468,8 @@ CRITICAL STRUCTURAL INSTRUCTIONS BASED ON FORCED STRATEGY MODE & ENVIRONMENT:
 - If ACQUISITION: Write EXACTLY 10 structural objective test/exercise items for Activity 2 and Assessment.
 - If MAKE MEANING: Write EXACTLY 6 items divided into Part A (3 short written response items) and Part B (3 oral presentation items or verbal reasoning checkpoints).
 - If TRANSFER: Activity 2 and Assessment must each consist of ONE (1) detailed real-world application scenario relevant to a local rural/school community that can be completed entirely inside the classroom workspace. Follow this immediately with exactly two distinct parts containing 3 items each:
-  * Part 1: Action Deliverables (3 distinct hands-on or Show & Tell spoken actions).
-  * Part 2: Written Deliverables (3 specific, simple written checkpoints like data matrices or tracking sentences).
+  * Path 1: Action Deliverables (3 distinct hands-on or Show & Tell spoken actions).
+  * Path 2: Written Deliverables (3 specific, simple written checkpoints like data matrices or tracking sentences).
 
 Generate the following components completely without using any placeholders or asterisks:
 1. Learning Targets ("I can" statements in simple words paired with high-level concept parentheticals).
@@ -453,7 +514,7 @@ Generate the following components completely without placeholders or asterisks:
 
 Format your response exactly matching this layout with zero asterisks:
 Phase 1: I Do It (Focused Instruction Blueprint):
-Phase 2: We Do It (Guided Instruction Matrix):
+Phase 2: We Do We Do It (Guided Instruction Matrix):
 Phase 3: You Do It Together (Collaborative Execution Guide):
 Phase 4: You Do It Alone (Independent Production Guidelines):
 Performance Task Analytical Rubric:

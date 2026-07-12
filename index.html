@@ -43,7 +43,6 @@
 <body>
 
 <div class="container">
-    <!-- School Identity Header -->
     <div class="school-header">
         <img src="logo.png" alt="School Logo" class="school-logo" onerror="this.style.display='none'">
         <div class="school-info">
@@ -56,19 +55,14 @@
     
     <label for="apiKey">Gemini API Key</label>
     <input type="text" id="apiKey" style="max-width: 500px;" placeholder="Enter your private AIzaSy API key...">
-    <p style="font-size: 11px; color: #ad1457; margin-top: 4px; padding-left: 5px;">
-        🔒 Your key is processed entirely inside your local browser window. It is never saved, logged, or shared.
-    </p>
 
     <div class="tabs" style="margin-top:25px;">
         <button class="tab-btn active" onclick="switchMainTab('gen1')">Generator 1: Syllabus & Unpacking Architect</button>
         <button class="tab-btn" onclick="switchMainTab('gen2')">Generator 2: Segment Content Builder</button>
     </div>
 
-    <!-- GENERATOR 1 WINDOW -->
     <div id="gen1" class="tab-content active">
         <h2>Generator 1: Categorization, Scaffolding & Matrix Unpacking</h2>
-        
         <div class="grid-layout">
             <div>
                 <label for="g1_subject">Subject & Grade Level</label>
@@ -79,22 +73,15 @@
                 <input type="text" id="g1_topics" placeholder="e.g., Rutherford atomic model vs Thomson plum pudding">
             </div>
         </div>
-
         <label for="g1_contentStd">Overarching Content Standard(s)</label>
         <textarea id="g1_contentStd" placeholder="Paste structural content standards..."></textarea>
-
         <label for="g1_perfStd">Overarching Performance Standard(s)</label>
         <textarea id="g1_perfStd" placeholder="Paste performance standards..."></textarea>
-
         <label for="g1_competencies">All Learning Competencies (LCs)</label>
         <textarea id="g1_competencies" style="height:150px;" placeholder="Paste raw learning competencies list here..."></textarea>
-
-        <div class="action-block">
-            <button class="btn-execute" onclick="executeGenerator1()">Execute Curricular Mapping Pass</button>
-        </div>
+        <div class="action-block"><button class="btn-execute" onclick="executeGenerator1()">Execute Curricular Mapping Pass</button></div>
     </div>
 
-    <!-- GENERATOR 2 WINDOW -->
     <div id="gen2" class="tab-content">
         <div class="tabs" id="gen2SubTabs">
             <button class="tab-btn active" onclick="switchSubTab('p0')">Part 0: Content Discussion Guide</button>
@@ -105,26 +92,24 @@
             <button class="tab-btn" onclick="switchSubTab('p5')">Part 5: Performance Task</button>
         </div>
 
-        <!-- PART 0: TEXTBOOK SUBSTITUTE DISCUSSION GUIDE -->
         <div id="p0" class="tab-content active">
-            <h2>Part 0: Core Content Discussion Guide (Textbook Substitute)</h2>
+            <h2>Part 0: Core Content Discussion Guide (Automated LC Content Slicer)</h2>
             <div class="grid-layout">
                 <div>
                     <label for="p0_subject">Subject & Grade Level</label>
                     <input type="text" id="p0_subject" placeholder="e.g., Science 7">
                 </div>
                 <div>
-                    <label for="p0_topic">Specific Lesson Topic</label>
-                    <input type="text" id="p0_topic" placeholder="e.g., Rutherford's Nuclear Model of the Atom">
+                    <label for="p0_topic">Specific Lesson Topics (Paste All Bulk Topics for the Module)</label>
+                    <input type="text" id="p0_topic" placeholder="e.g., Topic 1: States of Matter; Topic 2: Phase Changes">
                 </div>
             </div>
-            <label for="p0_lc">Target Learning Competency</label>
-            <textarea id="p0_lc" placeholder="Paste the exact learning competency statement..."></textarea>
+            <label for="p0_lc">Target Learning Competencies (Paste ALL LCs that cover these topics)</label>
+            <textarea id="p0_lc" style="height:120px;" placeholder="Paste LC 1, LC 2, and LC 3 here..."></textarea>
             
-            <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(0)">Generate Discussion Guide</button></div>
+            <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(0)">Generate Sliced Discussion Guide</button></div>
         </div>
 
-        <!-- PART 1: OVERVIEW & SCAFFOLDING -->
         <div id="p1" class="tab-content">
             <h2>Part 1: Core Unit Foundations & Scaffolding Blueprint</h2>
             <div class="grid-layout">
@@ -145,22 +130,18 @@
             <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(1)">Build Foundations</button></div>
         </div>
 
-        <!-- PART 2: ACQUISITION -->
         <div id="p2" class="tab-content">
             <h2>Part 2: Acquisition Production Track</h2>
-            <label for="p2_lc">Input Learning Competency Text</label>
-            <textarea id="p2_lc" placeholder="Paste competency text..."></textarea>
-
-            <label for="p2_refContent" style="color: #880e4f;">Reference Content Basis (Paste Part 0 Discussion Guide Output Here)</label>
-            <textarea id="p2_refContent" style="height:150px; border: 2px dashed #ec407a; background: #fffcfd;" placeholder="Paste the text generated from Part 0 here to anchor consistency..."></textarea>
+            <label for="p2_lc">Input Target Learning Competency Text</label>
+            <textarea id="p2_lc" placeholder="Paste single target competency text..."></textarea>
+            <label for="p2_refContent" style="color: #880e4f;">Reference Content Basis (Paste Content Slice from Part 0 Output Here)</label>
+            <textarea id="p2_refContent" style="height:150px; border: 2px dashed #ec407a; background: #fffcfd;" placeholder="Paste the matching sliced text segment from Part 0 here..."></textarea>
             
             <div class="cross-map-panel">
                 <div class="grid-layout">
                     <div>
                         <label for="p2_input_goal">Current LC Learning Goal:</label>
-                        <select id="p2_input_goal">
-                            <option value="Acquisition">Acquisition (A)</option>
-                        </select>
+                        <select id="p2_input_goal"><option value="Acquisition">Acquisition (A)</option></select>
                     </div>
                     <div>
                         <label for="p2_target_goal">Target Strategy to Generate:</label>
@@ -175,22 +156,18 @@
             <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(2)">Generate Part 2 Assets</button></div>
         </div>
 
-        <!-- PART 3: MAKE MEANING -->
         <div id="p3" class="tab-content">
             <h2>Part 3: Make Meaning Production Track</h2>
-            <label for="p3_lc">Input Learning Competency Text</label>
-            <textarea id="p3_lc" placeholder="Paste competency text..."></textarea>
-
-            <label for="p3_refContent" style="color: #880e4f;">Reference Content Basis (Paste Part 0 Discussion Guide Output Here)</label>
-            <textarea id="p3_refContent" style="height:150px; border: 2px dashed #ec407a; background: #fffcfd;" placeholder="Paste the text generated from Part 0 here to anchor consistency..."></textarea>
+            <label for="p3_lc">Input Target Learning Competency Text</label>
+            <textarea id="p3_lc" placeholder="Paste single target competency text..."></textarea>
+            <label for="p3_refContent" style="color: #880e4f;">Reference Content Basis (Paste Content Slice from Part 0 Output Here)</label>
+            <textarea id="p3_refContent" style="height:150px; border: 2px dashed #ec407a; background: #fffcfd;" placeholder="Paste the matching sliced text segment from Part 0 here..."></textarea>
             
             <div class="cross-map-panel">
                 <div class="grid-layout">
                     <div>
                         <label for="p3_input_goal">Current LC Learning Goal:</label>
-                        <select id="p3_input_goal">
-                            <option value="Make Meaning">Make Meaning (M)</option>
-                        </select>
+                        <select id="p3_input_goal"><option value="Make Meaning">Make Meaning (M)</option></select>
                     </div>
                     <div>
                         <label for="p3_target_goal">Target Strategy to Generate:</label>
@@ -205,22 +182,18 @@
             <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(3)">Generate Part 3 Assets</button></div>
         </div>
 
-        <!-- PART 4: TRANSFER -->
         <div id="p4" class="tab-content">
             <h2>Part 4: Transfer Production Track</h2>
-            <label for="p4_lc">Input Learning Competency Text</label>
-            <textarea id="p4_lc" placeholder="Paste competency text..."></textarea>
-
-            <label for="p4_refContent" style="color: #880e4f;">Reference Content Basis (Paste Part 0 Discussion Guide Output Here)</label>
-            <textarea id="p4_refContent" style="height:150px; border: 2px dashed #ec407a; background: #fffcfd;" placeholder="Paste the text generated from Part 0 here to anchor consistency..."></textarea>
+            <label for="p4_lc">Input Target Learning Competency Text</label>
+            <textarea id="p4_lc" placeholder="Paste single target competency text..."></textarea>
+            <label for="p4_refContent" style="color: #880e4f;">Reference Content Basis (Paste Content Slice from Part 0 Output Here)</label>
+            <textarea id="p4_refContent" style="height:150px; border: 2px dashed #ec407a; background: #fffcfd;" placeholder="Paste the matching sliced text segment from Part 0 here..."></textarea>
             
             <div class="cross-map-panel">
                 <div class="grid-layout">
                     <div>
                         <label for="p4_input_goal">Current LC Learning Goal:</label>
-                        <select id="p4_input_goal">
-                            <option value="Transfer">Transfer (T)</option>
-                        </select>
+                        <select id="p4_input_goal"><option value="Transfer">Transfer (T)</option></select>
                     </div>
                     <div>
                         <label for="p4_target_goal">Target Strategy to Generate:</label>
@@ -235,7 +208,6 @@
             <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(4)">Generate Transfer Materials</button></div>
         </div>
 
-        <!-- PART 5: PERFORMANCE TASK -->
         <div id="p5" class="tab-content">
             <h2>Part 5: Comprehensive Performance Task GRR Track</h2>
             <label for="p5_pt">Performance Task Layout Parameters (Copy the GRASPS block produced in Part 1)</label>
@@ -244,17 +216,13 @@
         </div>
     </div>
 
-    <!-- RENDERING DISPLAY AREA -->
     <div id="status"></div>
     <div class="output-container">
         <h2>System Workspace Display Window</h2>
         <pre id="outputCode">System standing by. Select a structural workspace tab, populate parameters, and execute generation script...</pre>
     </div>
 
-    <!-- Bottom Footer Elements -->
-    <div class="app-footer">
-        DEVELOPED BY CHIBISTUDIO404 • SYSTEM VERSION 2.4
-    </div>
+    <div class="app-footer">DEVELOPED BY CHIBISTUDIO404 • SYSTEM VERSION 2.5</div>
 </div>
 
 <script>
@@ -301,7 +269,7 @@ STRICT SYSTEM RULES & HYBRID ENVIRONMENT CONFIGURATION:
   * Example layout format: "design functionality (making sure it works and does not break or fall over)"
   * Example layout format: "empirical utility (proving it works by demonstrating it directly to your classmate)"
 
-CRITICAL ABSOLUTE ANTI-HALLUCINATION & ACADEMIC RIGOR GUARDRAILS (APPLIES UNIVERSALLY TO ALL ENGINE OUTPUTS, GENERATORS, ACTIVITIES, & ASSESSMENTS):
+CRITICAL ABSOLUTE ANTI-HALLUCINATION & ACADEMIC RIGOR GUARDRAILS:
 1. ABSOLUTE BAN ON GENERALITY HALLUCINATIONS: You are strictly forbidden from substituting domain-specific academic context with generic household or playground placeholders (such as bowls of rice, marbles, pieces of fruit, sports balls, soup bowls, candy, or water cups) in any portion of the output. 
 2. UNCOMPROMISING INSTRUCTIONAL REALISM: Every text passage, sample scenario, multi-choice option, question, active instruction block, or assessment problem must be sourced with strict precision from the actual technical domain concepts expected at this grade level within the specific subject. If evaluating Rutherford's model, the target parameters, choices, and data points must focus solely on subatomic mechanics, alpha particles, zinc sulfide screens, gold foil sheets, atomic nuclei deflection pathways, and true electron orbits. You must never replace these actual conceptual variables with objects like grains of rice, marbles, or toys.
 3. CONTEXT INTEGRITY BOUNDARY: Keep the academic rigor intact across all tasks. While students are permitted to *use* free, found physical resources (like discarded boxes or twigs) as building materials for classroom structural mockups or performance tasks, the conceptual variables, texts, problems, and evaluation items themselves must remain completely subject-focused and technically authentic.
@@ -398,36 +366,37 @@ async function executeGen2Part(partNum) {
     let userPrompt = "";
 
     if (partNum === 0) {
-        userPrompt = `Act as an authoritative Subject Matter Expert textbook surrogate to build Part 0: Core Content Discussion Guide. This acts as the complete reading/lecture material because teachers and students have absolutely zero textbooks available.
+        userPrompt = `Act as an authoritative Subject Matter Expert textbook surrogate to build Part 0: Sliced Content Discussion Guide.
 
 INPUT PARAMETERS:
 Subject & Grade: ${document.getElementById('p0_subject').value}
-Specific Topic: ${document.getElementById('p0_topic').value}
-Learning Competency: ${document.getElementById('p0_lc').value}
+Bulk Topics: ${document.getElementById('p0_topic').value}
+Learning Competencies Listed: ${document.getElementById('p0_lc').value}
 
-UNIVERSAL TEXTBOOK PRESENTATION & STRUCTURAL LOGIC PROTOCOL:
-You must generate this content using the precise pedagogical sequence, structural logic milestones, and informational flow found in standard authorized school textbooks or official national lesson exemplars for this specific subject field.
-- If the subject is SCIENCE: Open with the definition of the baseline phenomenon, break down its properties or structural phases, explain the underlying mechanical/particle behaviors, and conclude with observable macroscopic or microscopic data relationships.
-- If the subject is MATHEMATICS: Begin with the definitive concept/rule, display the structural symbolic equation or theorem, unpack the step-by-step mechanical derivation/solution rules, and provide a clear structural proof or application scenario.
-- If the subject is ARALING PANLIPUNAN / MAKABANSA: Sequence chronologically or structurally; establish the historical/social background context, track the primary institutional or systemic actors involved, explore the core societal or economic cause-and-effect patterns, and evaluate the modern-day civic impact.
-- If the subject is ENGLISH / FILIPINO: Establish the targeted text type or grammatical rule, break down its primary structural conventions/mechanics, provide complete sample reading segments, and explain the language pattern rules.
-- For ALL other subjects (TLE, EPP, GMRC, Entrepreneurship): Replicate the professional industry-standard manual flow or the step-by-step systemic progression expected by institutional curriculum boards.
+STRICT TOPIC SPLICING MANDATE:
+You are provided with multiple topics and multiple competencies (some may be Acquisition, some Make Meaning, or Transfer). You MUST dynamically organize and partition the entire content scope into separate, self-contained CONTENT SLICES. Generate exactly one distinct Content Slice for each separate Learning Competency listed.
 
-CRITICAL RULES FOR BULK CONTENT & SCOPE ISOLATION:
-1. COMPLETE BULK DELIVERY: Do not deliver this guide in small day-by-day chunks or fractured snippets. Provide the entire, exhaustive body of content required for this specific topic as a single comprehensive reference text block. The teacher will handle chunking this bulk material into daily lessons manually.
-2. ADJACENT SCOPE BOUNDARY: Focus heavily and deeply on the parameters of the specified "Specific Topic". You must explicitly prevent the content from bleeding into separate sub-topics or advanced mechanics belonging to the next upcoming Learning Competency. 
-3. PREVENT REPETITION BLEND: If a concept naturally borders a future lesson, acknowledge the boundary cleanly without breaking into detailed explanations of that next phase. Do not repeat definitions or allow future content to leak backward into this module.
-4. ACADEMIC DEPTH: You must output comprehensive, highly technical, and academically rigorous lesson content matching exact DepEd Lesson Exemplar standards. Do NOT skip to activities or question items. Write out the actual facts, timelines, domain theories, mechanics, definitions, and underlying structural knowledge.
-5. Apply the strict parenthetical translation rule for every complex academic or jargon term used so low-comprehension reading baselines can follow along.
+For each individual Learning Competency, produce an independent block adhering strictly to the universal presentation rules:
+- If the competency is an ACQUISITION goal: Focus the lecture slice strictly on the foundational parameters, terms, parts, explicit formulas, or raw background facts. Do not mix deep analytical interpretive logic into this slice.
+- If the competency is a MAKE MEANING goal: Focus the lecture slice on systems interactions, causal models, the deep "why" rationale, and non-routine relational logic. Include pre-computed thematic deep-dives.
 
 Format your response exactly matching this block layout with zero asterisks:
-Comprehensive Lesson Title:
-Official Learning Competency Standard Reference:
-Bulk Reference Material - Concept Lecture Block 1 (Complete Foundational Facts, Historical Timelines, & Background Context):
-Bulk Reference Material - Concept Lecture Block 2 (Complete Technical Mechanics, Mechanical Processes, & Primary Domain Theories):
-Comprehensive Academic Terminology & Parenthetical Vocabulary Ledger:
-Teacher-Led Class Discussion Roadmap (5 structured conceptual deep-dive questions with exhaustive answers provided for teacher reference):
-Printable Master Lesson Summary Note (A dense, comprehensive paragraph block for students to copy manually into their notebook logs):`;
+
+=========================================
+CONTENT SLICE FOR COMPETENCY 1: [Insert exact LC text here]
+=========================================
+Target Learning Goal Type: [Acquisition / Make Meaning / Transfer]
+Bulk Reference Material - Concept Lecture Block 1 (Complete Foundational Facts, Mechanics, & Jargon Ledger):
+Bulk Reference Material - Concept Lecture Block 2 (Technical Execution & Primary Domain Theories for this specific LC):
+Teacher-Led Class Discussion Roadmap (3 deep-dive conceptual check questions with answers customized to this specific LC):
+Printable Master Lesson Summary Note (Dense summary paragraph for student notebook logging):
+
+=========================================
+CONTENT SLICE FOR COMPETENCY 2: [Insert exact LC text here]
+=========================================
+Target Learning Goal Type: [Acquisition / Make Meaning / Transfer]
+Bulk Reference Material - Concept Lecture Block 1 (Complete Foundational Facts, Mechanics, & Jargon Ledger):
+...[Repeat this exact text structure systematically for every single competency input]`;
     }
     else if (partNum === 1) {
         userPrompt = `Build Part 1 (Unit Scaffolding Blueprint) using the provided inputs:
@@ -435,15 +404,6 @@ Subject: ${document.getElementById('p1_subject').value}
 Topic: ${document.getElementById('p1_topic').value}
 Content Standard: ${document.getElementById('p1_contentStd').value}
 Competencies & Assigned Goals: ${document.getElementById('p1_unpackedLc').value}
-
-Generate the following components completely without placeholders, localized to a rural Philippine setting where teachers can print, but students execute using sustainable/found items inside the classroom setup:
-1. Unit Introduction and Overview (2-3 sentences targeting low-comprehension baselines, apply parenthetical translation to complex words).
-2. Transfer Goal matching this exact template: "The learner, on their own and in the long run, will be able to [verb from Perf Standard] [product/output using free/found materials] for the purpose of [real-world local community purpose]."
-3. Integrative/Interdisciplinary Performance Task using the full GRASPS framework. Must leverage student application of sustainable found materials to create an output built fully inside the classroom workspace.
-4. Map of Conceptual Change Activity: State the Activity Title, Type, and Language-aligned Explanation with parenthetical definitions.
-5. Hook Scenario Narrative: Tailored strictly to everyday low-income rural life in the province.
-6. Essential Question (EQ): Phrased simply for low-comprehension students.
-7. Enduring Understanding (EU): Clear, concrete statement of value.
 
 Format your response exactly matching this block structure without any asterisks:
 Unit Introduction and Overview:
@@ -480,35 +440,15 @@ Enduring Understanding (EU):`;
         userPrompt = `Generate the complete content block for a targeted learning competency adjusted for a low-resource rural class.
 
 CRITICAL COHERENCE MANDATE (SOURCE OF TRUTH ALIGNMENT):
-You must use the text provided in the "REFERENCE CONTENT BASIS" below as your absolute boundary, baseline, and factual anchor. Every question, scenario, definition, activity parameter, and assessment question you generate MUST directly stem from, echo, and assess the specific vocabulary, timelines, data points, or mechanical rules established within that text block. Do not look outside this baseline text for your content variables.
+You must use the specific text provided in the "REFERENCE CONTENT BASIS" below as your absolute boundary and factual anchor. The activity, guided practice script, and assessment questions you generate MUST directly stem from, echo, and validate the specific parameters, rules, definitions, and data points established within that specific slice.
 
 Subject Context: ${currentSubject}
 Topic Scope: ${currentTopic}
 Input Competency Statement: ${lcText}
 Forced Strategy Execution Mode: ${strategyMode}
 
-REFERENCE CONTENT BASIS (ABSOLUTE BLUEPRINT):
+REFERENCE CONTENT BASIS (MATCHING SLICE ONLY):
 ${referenceContent}
-
-CRITICAL STRUCTURAL INSTRUCTIONS BASED ON FORCED STRATEGY MODE & ENVIRONMENT:
-- Ensure all complex terminology uses the parenthetical translation rule, like "empirical verification (proving it works through tracking)".
-- Determine if the strategy mode selection maps to ACQUISITION, MAKE MEANING, or TRANSFER.
-- If ACQUISITION: Write EXACTLY 10 structural objective test/exercise items for Activity 2 and Assessment.
-- If MAKE MEANING: Write EXACTLY 6 items divided into Part A (3 short written response items) and Part B (3 oral presentation items or verbal reasoning checkpoints).
-- If TRANSFER: Activity 2 and Assessment must each consist of ONE (1) detailed real-world application scenario relevant to a local rural/school community that can be completed entirely inside the classroom workspace. Follow this immediately with exactly two distinct parts containing 3 items each:
-  * Path 1: Action Deliverables (3 distinct hands-on or Show & Tell spoken actions).
-  * Path 2: Written Deliverables (3 specific, simple written checkpoints like data matrices or tracking sentences).
-
-Generate the following components completely without using any placeholders or asterisks:
-1. Learning Targets ("I can" statements in simple words paired with high-level concept parentheticals).
-2. Success Criteria.
-3. Look-fors Matrix: Columns for "Does Not Meet Expectations", "Meets Expectations", and "Exceeds Expectations".
-4. Activity 1 (Guided Practice for GRR Scaffolding): Detailed in-classroom step-by-step procedure along with a word-for-word teacher "Think-Aloud Script" using clear, plain directions paired with translated terminology. Provide an Answer Key or Expected Model Response.
-5. Activity 2 (Parallel Application): Explicit Title, Type selected from the strategy pool, Instructions, Materials (emphasizing found/recycled resources), and the asset (10 items if Acquisition, 6 dual-split items if Make Meaning, or 1 Scenario with the 3 action/3 written deliverables split if Transfer).
-6. Assessment: Explicit Title, Type selected from the permitted pool, Instructions, Materials, and the validation tracking asset (10 items if Acquisition, 6 dual-split items if Make Meaning, or 1 independent Scenario with the 3 action/3 written deliverables split if Transfer).
-7. Simple Analytical Rubric: point-based criteria table ready for teacher printing, balanced between verbal confidence and written tracking.
-8. Resources needed by teachers.
-9. Institutional Core Value developed.
 
 Format your response exactly using this structure with zero asterisks:
 Target Strategy Mode Applied:
@@ -529,16 +469,6 @@ Institutional Core Value Developed:`;
     else if (partNum === 5) {
         userPrompt = `Build Part 5: Performance Task Implementation Framework adjusted for hybrid rural delivery.
 Input Parameters (GRASPS & Core Task): ${document.getElementById('p5_pt').value}
-
-Map this specific performance task out across all four distinct phases of the Gradual Release of Responsibility (GRR) model. Ensure all tasks emphasize hands-on classroom building steps combined with balanced written recording and verbal "Show & Tell" elements. Remember to apply the parenthetical translation rule to high-level language.
-
-Generate the following components completely without placeholders or asterisks:
-1. Phase 1: I Do It (Focused Instruction): Exact teacher modeling blueprints and assembly guide instructions.
-2. Phase 2: We Do It (Guided Instruction Matrix): Printable tracking or sketching matrices that students fill out in class.
-3. Phase 3: You Do It Together (Collaborative Learning): Small-group workspace tasks utilizing found items to build completely inside the classroom workspace.
-4. Phase 4: You Do It Alone (Independent Production Guidelines): Direct guidelines breaking down the final 3 hands-on/verbal deliverables and 3 written checkpoints.
-5. Rubrics: A rigorous Analytical Rubric with clear, simple, observable descriptors across 3 levels evaluating both physical/verbal performance and written documentation.
-6. Partner/Integrated Subjects: Detailed interdisciplinary coordination parameters.
 
 Format your response exactly matching this layout with zero asterisks:
 Phase 1: I Do It (Focused Instruction Blueprint):

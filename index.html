@@ -61,6 +61,7 @@
         <button class="tab-btn" onclick="switchMainTab('gen2')">Generator 2: Segment Content Builder</button>
     </div>
 
+    <!-- GENERATOR 1 WINDOW -->
     <div id="gen1" class="tab-content active">
         <h2>Generator 1: Categorization, Scaffolding & Matrix Unpacking</h2>
         <div class="grid-layout">
@@ -82,6 +83,7 @@
         <div class="action-block"><button class="btn-execute" onclick="executeGenerator1()">Execute Curricular Mapping Pass</button></div>
     </div>
 
+    <!-- GENERATOR 2 WINDOW -->
     <div id="gen2" class="tab-content">
         <div class="tabs" id="gen2SubTabs">
             <button class="tab-btn active" onclick="switchSubTab('p0')">Part 0: Content Discussion Guide</button>
@@ -92,6 +94,7 @@
             <button class="tab-btn" onclick="switchSubTab('p5')">Part 5: Performance Task</button>
         </div>
 
+        <!-- PART 0: TEXTBOOK SUBSTITUTE DISCUSSION GUIDE -->
         <div id="p0" class="tab-content active">
             <h2>Part 0: Core Content Discussion Guide (Automated LC Content Slicer)</h2>
             <div class="grid-layout">
@@ -110,6 +113,7 @@
             <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(0)">Generate Sliced Discussion Guide</button></div>
         </div>
 
+        <!-- PART 1: OVERVIEW & SCAFFOLDING -->
         <div id="p1" class="tab-content">
             <h2>Part 1: Core Unit Foundations & Scaffolding Blueprint</h2>
             <div class="grid-layout">
@@ -130,6 +134,7 @@
             <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(1)">Build Foundations</button></div>
         </div>
 
+        <!-- PART 2: ACQUISITION -->
         <div id="p2" class="tab-content">
             <h2>Part 2: Acquisition Production Track</h2>
             <label for="p2_lc">Input Target Learning Competency Text</label>
@@ -156,6 +161,7 @@
             <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(2)">Generate Part 2 Assets</button></div>
         </div>
 
+        <!-- PART 3: MAKE MEANING -->
         <div id="p3" class="tab-content">
             <h2>Part 3: Make Meaning Production Track</h2>
             <label for="p3_lc">Input Target Learning Competency Text</label>
@@ -182,6 +188,7 @@
             <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(3)">Generate Part 3 Assets</button></div>
         </div>
 
+        <!-- PART 4: TRANSFER -->
         <div id="p4" class="tab-content">
             <h2>Part 4: Transfer Production Track</h2>
             <label for="p4_lc">Input Target Learning Competency Text</label>
@@ -208,6 +215,7 @@
             <div class="action-block"><button class="btn-execute" onclick="executeGen2Part(4)">Generate Transfer Materials</button></div>
         </div>
 
+        <!-- PART 5: PERFORMANCE TASK -->
         <div id="p5" class="tab-content">
             <h2>Part 5: Comprehensive Performance Task GRR Track</h2>
             <label for="p5_pt">Performance Task Layout Parameters (Copy the GRASPS block produced in Part 1)</label>
@@ -216,6 +224,7 @@
         </div>
     </div>
 
+    <!-- RENDERING DISPLAY AREA -->
     <div id="status"></div>
     <div class="output-container">
         <h2>System Workspace Display Window</h2>
@@ -269,6 +278,14 @@ STRICT SYSTEM RULES & HYBRID ENVIRONMENT CONFIGURATION:
   * Example layout format: "design functionality (making sure it works and does not break or fall over)"
   * Example layout format: "empirical utility (proving it works by demonstrating it directly to your classmate)"
 
+INSTITUTIONAL CORE VALUE SELECTION RULE:
+When assigning an institutional value to a lesson, you are strictly restricted to selecting exactly one from the following approved list. No other choices or variations are allowed:
+1. Marian Compassion
+2. Ecological Stewardship
+3. Relevant Innovation
+4. Cultural Pride
+5. Yielding to excellence
+
 CRITICAL ABSOLUTE ANTI-HALLUCINATION & ACADEMIC RIGOR GUARDRAILS:
 1. ABSOLUTE BAN ON GENERALITY HALLUCINATIONS: You are strictly forbidden from substituting domain-specific academic context with generic household or playground placeholders (such as bowls of rice, marbles, pieces of fruit, sports balls, soup bowls, candy, or water cups) in any portion of the output. 
 2. UNCOMPROMISING INSTRUCTIONAL REALISM: Every text passage, sample scenario, multi-choice option, question, active instruction block, or assessment problem must be sourced with strict precision from the actual technical domain concepts expected at this grade level within the specific subject. If evaluating Rutherford's model, the target parameters, choices, and data points must focus solely on subatomic mechanics, alpha particles, zinc sulfide screens, gold foil sheets, atomic nuclei deflection pathways, and true electron orbits. You must never replace these actual conceptual variables with objects like grains of rice, marbles, or toys.
@@ -317,10 +334,11 @@ async function executeGenerator1() {
     const user = `
 Analyze the parameters provided below. Your task is to organize these parameters systematically into consecutive Learning Plans and unpack the competencies.
 
-UNPACKING RULES:
+UNPACKING & SPLITTING RULES:
 1. Determine whether each competency needs to be unpacked by adding parenthetical insertions (scope, types, examples, categories, or quantity) to make it highly measurable. If no insertion is needed, write it as is. Remember to apply the parenthetical translation rule if high-level academic words are introduced!
-2. If it should be unpacked by adding an additional supporting competency, retain the original competency first, then add the supporting competency using a different but related measurable verb that directly contributes to mastery of the original.
-3. Assign each resulting competency a learning goal category: Acquisition, Make Meaning, or Transfer. Ensure targets are practical and realistic for lower comprehension limits.
+2. STRICT SPLITTING COHERENCE RULE: If a competency is broken or split into two separate items, you must write the original competency first (labeled as LC X), followed immediately by the supporting competency (labeled as LC X-B). 
+3. The secondary supporting competency (LC X-B) must be formulated using a related measurable verb that directly contributes to the original.
+4. MANDATORY GOAL LOCKING: You MUST assign the exact same Learning Goal category (Acquisition, Make Meaning, or Transfer) to both the original competency (LC X) and the secondary supporting competency (LC X-B). They are strictly forbidden from having different goal types.
 
 FORMATTING RULE: Do not use any asterisks (*) anywhere in your response. Use spaces, indentation, and clean newlines instead.
 
@@ -446,6 +464,12 @@ STRICT LOOK-FORS MATRIX MATRIX ALIGNMENT RULE:
 The "Look-fors Matrix" must exclusively serve as the explicit, observable evaluation rubrics for the generated Learning Targets and Success Criteria. 
 1. YOU ARE STRICTLY PROHIBITED FROM INTRODUCING NEW ACTIONS, UNMENTIONED PERFORMANCE EXPECTATIONS, HANDS-ON CONSTRUCTION STEPS, OR MATERIALS WITHIN THE MATRIX THAT ARE NOT EXPLICITLY WRITTEN IN THE LEARNING TARGETS OR SUCCESS CRITERIA ABOVE IT.
 2. If the targets focus on Acquisition (such as distinguishing, defining, identifying, or sorting), the look-fors columns must exclusively assess varying proficiency bands of sorting correctness, conceptual definition accuracy, and identification speed/depth. They must never add physical building/making requirements out of nowhere.
+
+MANDATORY ACTIVITY & ASSESSMENT DESIGN PATTERN:
+For Activity 1, Activity 2, and the Assessment blocks, you must strictly structure the generation so that each contains the following explicit, clearly visible sub-labels:
+- TITLE: [Explicit name of the task]
+- TYPE OF ACTIVITY or ASSESSMENT: [Specify structural strategy type from approved pool]
+- Instructions for the students: [Clear, step-by-step simple directive text outlining what the student needs to execute]
 
 Subject Context: ${currentSubject}
 Topic Scope: ${currentTopic}

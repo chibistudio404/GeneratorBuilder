@@ -150,6 +150,9 @@
             <h2>Part 2: Acquisition Production Track</h2>
             <label for="p2_lc">Input Learning Competency Text</label>
             <textarea id="p2_lc" placeholder="Paste competency text..."></textarea>
+
+            <label for="p2_refContent" style="color: #880e4f;">Reference Content Basis (Paste Part 0 Discussion Guide Output Here)</label>
+            <textarea id="p2_refContent" style="height:150px; border: 2px dashed #ec407a; background: #fffcfd;" placeholder="Paste the text generated from Part 0 here to anchor consistency..."></textarea>
             
             <div class="cross-map-panel">
                 <div class="grid-layout">
@@ -177,6 +180,9 @@
             <h2>Part 3: Make Meaning Production Track</h2>
             <label for="p3_lc">Input Learning Competency Text</label>
             <textarea id="p3_lc" placeholder="Paste competency text..."></textarea>
+
+            <label for="p3_refContent" style="color: #880e4f;">Reference Content Basis (Paste Part 0 Discussion Guide Output Here)</label>
+            <textarea id="p3_refContent" style="height:150px; border: 2px dashed #ec407a; background: #fffcfd;" placeholder="Paste the text generated from Part 0 here to anchor consistency..."></textarea>
             
             <div class="cross-map-panel">
                 <div class="grid-layout">
@@ -204,6 +210,9 @@
             <h2>Part 4: Transfer Production Track</h2>
             <label for="p4_lc">Input Learning Competency Text</label>
             <textarea id="p4_lc" placeholder="Paste competency text..."></textarea>
+
+            <label for="p4_refContent" style="color: #880e4f;">Reference Content Basis (Paste Part 0 Discussion Guide Output Here)</label>
+            <textarea id="p4_refContent" style="height:150px; border: 2px dashed #ec407a; background: #fffcfd;" placeholder="Paste the text generated from Part 0 here to anchor consistency..."></textarea>
             
             <div class="cross-map-panel">
                 <div class="grid-layout">
@@ -244,7 +253,7 @@
 
     <!-- Bottom Footer Elements -->
     <div class="app-footer">
-        DEVELOPED BY CHIBISTUDIO404 • SYSTEM VERSION 2.3
+        DEVELOPED BY CHIBISTUDIO404 • SYSTEM VERSION 2.4
     </div>
 </div>
 
@@ -396,10 +405,18 @@ Subject & Grade: ${document.getElementById('p0_subject').value}
 Specific Topic: ${document.getElementById('p0_topic').value}
 Learning Competency: ${document.getElementById('p0_lc').value}
 
+UNIVERSAL TEXTBOOK PRESENTATION & STRUCTURAL LOGIC PROTOCOL:
+You must generate this content using the precise pedagogical sequence, structural logic milestones, and informational flow found in standard authorized school textbooks or official national lesson exemplars for this specific subject field.
+- If the subject is SCIENCE: Open with the definition of the baseline phenomenon, break down its properties or structural phases, explain the underlying mechanical/particle behaviors, and conclude with observable macroscopic or microscopic data relationships.
+- If the subject is MATHEMATICS: Begin with the definitive concept/rule, display the structural symbolic equation or theorem, unpack the step-by-step mechanical derivation/solution rules, and provide a clear structural proof or application scenario.
+- If the subject is ARALING PANLIPUNAN / MAKABANSA: Sequence chronologically or structurally; establish the historical/social background context, track the primary institutional or systemic actors involved, explore the core societal or economic cause-and-effect patterns, and evaluate the modern-day civic impact.
+- If the subject is ENGLISH / FILIPINO: Establish the targeted text type or grammatical rule, break down its primary structural conventions/mechanics, provide complete sample reading segments, and explain the language pattern rules.
+- For ALL other subjects (TLE, EPP, GMRC, Entrepreneurship): Replicate the professional industry-standard manual flow or the step-by-step systemic progression expected by institutional curriculum boards.
+
 CRITICAL RULES FOR BULK CONTENT & SCOPE ISOLATION:
 1. COMPLETE BULK DELIVERY: Do not deliver this guide in small day-by-day chunks or fractured snippets. Provide the entire, exhaustive body of content required for this specific topic as a single comprehensive reference text block. The teacher will handle chunking this bulk material into daily lessons manually.
 2. ADJACENT SCOPE BOUNDARY: Focus heavily and deeply on the parameters of the specified "Specific Topic". You must explicitly prevent the content from bleeding into separate sub-topics or advanced mechanics belonging to the next upcoming Learning Competency. 
-3. PREVENT REPETITION BLEND: If a concept naturally borders a future lesson (e.g., introducing Rutherford's model while avoiding Bohr's planetary shells), acknowledge the boundary cleanly without breaking into detailed explanations of that next phase. Do not repeat definitions or allow future content to leak backward into this module.
+3. PREVENT REPETITION BLEND: If a concept naturally borders a future lesson, acknowledge the boundary cleanly without breaking into detailed explanations of that next phase. Do not repeat definitions or allow future content to leak backward into this module.
 4. ACADEMIC DEPTH: You must output comprehensive, highly technical, and academically rigorous lesson content matching exact DepEd Lesson Exemplar standards. Do NOT skip to activities or question items. Write out the actual facts, timelines, domain theories, mechanics, definitions, and underlying structural knowledge.
 5. Apply the strict parenthetical translation rule for every complex academic or jargon term used so low-comprehension reading baselines can follow along.
 
@@ -440,27 +457,38 @@ Enduring Understanding (EU):`;
     } 
     else if (partNum === 2 || partNum === 3 || partNum === 4) {
         let lcText = "";
+        let referenceContent = "";
         let strategyMode = "";
         let currentSubject = document.getElementById('p1_subject') ? document.getElementById('p1_subject').value : "";
         let currentTopic = "";
         
         if (partNum === 2) {
             lcText = document.getElementById('p2_lc').value;
+            referenceContent = document.getElementById('p2_refContent').value;
             strategyMode = document.getElementById('p2_target_goal').value;
             currentTopic = document.getElementById('g1_topics') ? document.getElementById('g1_topics').value : "";
         } else if (partNum === 3) {
             lcText = document.getElementById('p3_lc').value;
+            referenceContent = document.getElementById('p3_refContent').value;
             strategyMode = document.getElementById('p3_target_goal').value;
         } else {
             lcText = document.getElementById('p4_lc').value;
+            referenceContent = document.getElementById('p4_refContent').value;
             strategyMode = document.getElementById('p4_target_goal').value;
         }
 
         userPrompt = `Generate the complete content block for a targeted learning competency adjusted for a low-resource rural class.
+
+CRITICAL COHERENCE MANDATE (SOURCE OF TRUTH ALIGNMENT):
+You must use the text provided in the "REFERENCE CONTENT BASIS" below as your absolute boundary, baseline, and factual anchor. Every question, scenario, definition, activity parameter, and assessment question you generate MUST directly stem from, echo, and assess the specific vocabulary, timelines, data points, or mechanical rules established within that text block. Do not look outside this baseline text for your content variables.
+
 Subject Context: ${currentSubject}
 Topic Scope: ${currentTopic}
 Input Competency Statement: ${lcText}
 Forced Strategy Execution Mode: ${strategyMode}
+
+REFERENCE CONTENT BASIS (ABSOLUTE BLUEPRINT):
+${referenceContent}
 
 CRITICAL STRUCTURAL INSTRUCTIONS BASED ON FORCED STRATEGY MODE & ENVIRONMENT:
 - Ensure all complex terminology uses the parenthetical translation rule, like "empirical verification (proving it works through tracking)".
@@ -514,7 +542,7 @@ Generate the following components completely without placeholders or asterisks:
 
 Format your response exactly matching this layout with zero asterisks:
 Phase 1: I Do It (Focused Instruction Blueprint):
-Phase 2: We Do We Do It (Guided Instruction Matrix):
+Phase 2: We Do It (Guided Instruction Matrix):
 Phase 3: You Do It Together (Collaborative Execution Guide):
 Phase 4: You Do It Alone (Independent Production Guidelines):
 Performance Task Analytical Rubric:

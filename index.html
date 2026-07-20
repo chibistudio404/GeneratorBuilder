@@ -32,6 +32,13 @@
         button.btn-execute { background: #ec407a; color: white; border: none; padding: 14px 28px; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: background 0.2s; box-shadow: 0 2px 5px rgba(236,64,122,0.2); }
         button.btn-execute:hover { background: #d81b60; }
         
+        /* Control Panel bar style */
+        .control-panel-bar { display: flex; gap: 15px; align-items: center; background: #fdf0f4; padding: 12px 15px; border-radius: 6px; border: 1px solid #f8bbd0; margin-bottom: 20px; }
+        .btn-clear { background: #78909c; color: white; border: none; padding: 8px 16px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+        .btn-clear:hover { background: #546e7a; }
+        .lang-toggle-container { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; color: #880e4f; cursor: pointer; }
+        .lang-toggle-container input { width: 16px; height: 16px; cursor: pointer; }
+
         #status { margin-top: 15px; font-weight: bold; color: #c2185b; min-height: 22px; font-size: 14px; }
         .output-container { margin-top: 25px; }
         pre { white-space: pre-wrap; word-wrap: break-word; font-family: "Courier New", Courier, monospace; background: #261c1f; color: #f8bbd0; padding: 20px; border-radius: 6px; border: 1px solid #880e4f; font-size: 14px; max-height: 600px; overflow-y: auto; }
@@ -63,6 +70,13 @@
 
     <!-- GENERATOR 1 WINDOW -->
     <div id="gen1" class="tab-content active">
+        <div class="control-panel-bar">
+            <button class="btn-clear" onclick="clearWorkspaceInputs('gen1')">ALL CLEAR (Reset Generator 1 Fields)</button>
+            <label class="lang-toggle-container">
+                <input type="checkbox" id="g1_lang_tagalog"> SIMPLE TAGALOG/FILIPINO MODE (TICK FOR TAGALOG SUBJECTS)
+            </label>
+        </div>
+
         <h2>Generator 1: Categorization, Scaffolding & Matrix Unpacking</h2>
         <div class="grid-layout">
             <div>
@@ -85,6 +99,13 @@
 
     <!-- GENERATOR 2 WINDOW -->
     <div id="gen2" class="tab-content">
+        <div class="control-panel-bar">
+            <button class="btn-clear" onclick="clearWorkspaceInputs('gen2')">ALL CLEAR (Reset Generator 2 Fields)</button>
+            <label class="lang-toggle-container">
+                <input type="checkbox" id="g2_lang_tagalog"> SIMPLE TAGALOG/FILIPINO MODE (TICK FOR TAGALOG SUBJECTS)
+            </label>
+        </div>
+
         <div class="tabs" id="gen2SubTabs">
             <button class="tab-btn active" onclick="switchSubTab('p0')">Part 0: Content Discussion Guide</button>
             <button class="tab-btn" onclick="switchSubTab('p1')">Part 1: Unit Scaffolding</button>
@@ -249,6 +270,18 @@ function switchSubTab(tabId) {
     event.currentTarget.classList.add('active');
 }
 
+function clearWorkspaceInputs(containerId) {
+    const container = document.getElementById(containerId);
+    if (container) {
+        const textAreas = container.querySelectorAll('textarea');
+        textAreas.forEach(ta => ta.value = "");
+        const textInputs = container.querySelectorAll('input[type="text"]');
+        textInputs.forEach(ti => ti.value = "");
+        document.getElementById('outputCode').innerText = "Workspace cleared completely. Standing by for clean generation parameters...";
+        document.getElementById('status').innerText = "Inputs Reset.";
+    }
+}
+
 async function callGemini(systemPrompt, userPrompt) {
     const apiKey = document.getElementById('apiKey').value.trim();
     if (!apiKey) { alert('An active configuration tracker API Key is required.'); throw new Error("API Key Missing"); }
@@ -299,7 +332,6 @@ SUBJECT-SPECIFIC EXECUTION MATRIX:
 - If TLE / EPP / ENTREPRENEURSHIP: Use industry-standard professional terminology, actual tool names, realistic business computing scenarios, or genuine technical steps.
 - If GMRC / VALUES EDUCATION: Provide nuanced, age-appropriate moral dilemmas, societal case studies, or relationship dynamics rather than simple "good vs. bad" choices.
 
-- LANGUAGE POLICY: If raw inputs are in English, deliver all outputs in English without using Tagalog words. If raw inputs are in Filipino, deliver all outputs in Filipino.
 - STYLING MANDATE: Never output asterisks (*) for formatting, bullet points, or section headings. Use regular spacing, lettered lists (A, B, C), numbered lists (1, 2, 3), and clear indentation white spaces to separate items.
 `;
 
@@ -324,13 +356,27 @@ STRATEGY & EVALUATION OPTION SELECTION POOLS WITH STRICT DUAL-SPLIT ITEM-COUNT M
    Activities & Assessments MUST only select from: Product Development (using recycled/found materials), Design Challenge (using natural elements), Live Classroom Demonstration Performance, Practical Action Plan Assembly, Innovation Construction.
 `;
 
+const strictRubricMandate = `
+STRICT LOOK-FORS MATRIX THREE-TIER MODEL MANDATE:
+Whenever you generate a "Look-fors Matrix", you are STRICTLY REQUIRED to organize the evaluation framework exclusively using a clear, balanced three-tier competency model. You are strictly forbidden from adding intermediate tiers, numerical scores as column headers, or structural variations. Use these exact structural tiers:
+1. Does Not Meet Expectations: The student hasn't hit the baseline competency yet and needs direct educational intervention.
+2. Meets Expectations: The student has fully achieved the target learning competency at the standard success benchmark.
+3. Exceeds Expectations: The student demonstrates advanced application, deeper insight, or exceptional creativity beyond the basic requirement.
+`;
+
 async function executeGenerator1() {
     const status = document.getElementById('status');
     const output = document.getElementById('outputCode');
     status.innerText = "Generator 1 Active: Processing MATATAG Curriculum Unpacking Matrix...";
     output.innerText = "Analyzing curriculum constraints and mapping structural dependencies for rural delivery...";
 
-    const sys = `Act as an expert curriculum developer with deep knowledge of the DepEd MATATAG Curriculum, Understanding by Design (UbD), and curriculum mapping principles tailored specifically for disadvantaged schools. ${strictLanguageRules}`;
+    const isTagalog = document.getElementById('g1_lang_tagalog').checked;
+    let languageDirective = "LANGUAGE POLICY: If raw inputs are in English, deliver all outputs in English without using Tagalog words. If raw inputs are in Filipino, deliver all outputs in Filipino.";
+    if (isTagalog) {
+        languageDirective = "CRITICAL LANGUAGE OVERRIDE: You must ignore standard English instructions for language output. Generate ALL elements of your response entirely in clear, simple, and natural Tagalog/Filipino. Ensure that professional academic concepts include parenthetical translations in simple Tagalog.";
+    }
+
+    const sys = `Act as an expert curriculum developer with deep knowledge of the DepEd MATATAG Curriculum, Understanding by Design (UbD), and curriculum mapping principles tailored specifically for disadvantaged schools. ${strictLanguageRules} ${languageDirective}`;
     const user = `
 Analyze the parameters provided below. Your task is to organize these parameters systematically into consecutive Learning Plans and unpack the competencies.
 
@@ -380,7 +426,13 @@ async function executeGen2Part(partNum) {
     status.innerText = `Generator 2 Part ${partNum} Active...`;
     output.innerText = "Processing structured parameters under hybrid teacher-print / student-sustainable constraints...";
 
-    const baseSys = `Act as an expert curriculum builder specializing in CAI, PEAC structural standards, and rural classroom instruction adaptation. ${strictLanguageRules}\n${strategyPoolsPromptBlock}`;
+    const isTagalog = document.getElementById('g2_lang_tagalog').checked;
+    let languageDirective = "LANGUAGE POLICY: If raw inputs are in English, deliver all outputs in English without using Tagalog words. If raw inputs are in Filipino, deliver all outputs in Filipino.";
+    if (isTagalog) {
+        languageDirective = "CRITICAL LANGUAGE OVERRIDE: You must ignore standard English instructions for language output. Generate ALL elements of your response entirely in clear, simple, and natural Tagalog/Filipino. Ensure that activities, instructions, matrices, scripts, and choices use simple, instructional Tagalog/Filipino.";
+    }
+
+    const baseSys = `Act as an expert curriculum builder specializing in CAI, PEAC structural standards, and rural classroom instruction adaptation. ${strictLanguageRules}\n${strategyPoolsPromptBlock}\n${strictRubricMandate}\n${languageDirective}`;
     let userPrompt = "";
 
     if (partNum === 0) {
@@ -464,6 +516,7 @@ STRICT LOOK-FORS MATRIX ALIGNMENT RULE:
 The "Look-fors Matrix" must exclusively serve as the explicit, observable evaluation rubrics for the generated Learning Targets and Success Criteria. 
 1. YOU ARE STRICTLY PROHIBITED FROM INTRODUCING NEW ACTIONS, UNMENTIONED PERFORMANCE EXPECTATIONS, HANDS-ON CONSTRUCTION STEPS, OR MATERIALS WITHIN THE MATRIX THAT ARE NOT EXPLICITLY WRITTEN IN THE LEARNING TARGETS OR SUCCESS CRITERIA ABOVE IT.
 2. If the targets focus on Acquisition (such as distinguishing, defining, identifying, or sorting), the look-fors columns must exclusively assess varying proficiency bands of sorting correctness, conceptual definition accuracy, and identification speed/depth. They must never add physical building/making requirements out of nowhere.
+3. THREE-TIER RESTRICTION: You MUST structure the matrix exclusively using the three tiers: Does Not Meet Expectations, Meets Expectations, and Exceeds Expectations.
 
 STRICT VARIETY & GRAPHIC TEMPLATE MANDATE (PREVENTING AI MODE COLLAPSE):
 1. SELECT A DISTINCT STRATEGY: You must select exactly ONE distinct, highly specialized strategy from the approved strategy pool for this target goal. 
